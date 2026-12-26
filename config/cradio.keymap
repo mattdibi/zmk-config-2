@@ -3,10 +3,27 @@
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 
 // Home row mods macro
 #define HRML(k1,k2,k3,k4) &ht LGUI k1  &ht LALT k2  &ht LCTRL k3  &ht LSHFT k4
 #define HRMR(k1,k2,k3,k4) &ht RSHFT k1  &ht RCTRL k2  &ht RALT k3  &ht RGUI k4
+
+// Tap: select Bluetooth profile N. Shift+tap: select it and clear its pairing.
+#define BT_SEL_CLR(N) \
+        u_bt_clr_##N: u_bt_clr_##N { \
+            compatible = "zmk,behavior-macro"; \
+            #binding-cells = <0>; \
+            wait-ms = <0>; \
+            bindings = <&bt BT_SEL N &bt BT_CLR>; \
+        }; \
+        u_bt_sel_##N: u_bt_sel_##N { \
+            compatible = "zmk,behavior-mod-morph"; \
+            #binding-cells = <0>; \
+            bindings = <&bt BT_SEL N>, <&u_bt_clr_##N>; \
+            mods = <(MOD_LSFT|MOD_RSFT)>; \
+        };
 
 &caps_word {
     continue-list = <SLASH QUESTION LSHFT>;
@@ -17,7 +34,7 @@
         compatible = "zmk,combos";
         combo_esc {
             key-positions = <30 31>;
-            bindings = <&kp ESC>;
+            bindings = <&lt 6 ESC>;
             layers = <0>;
         };
         combo_fun {
@@ -40,6 +57,11 @@
             bindings = <&kp K_APP>;
             layers = <5>;
         };
+        combo_mute {
+            key-positions = <32 33>;
+            bindings = <&kp C_MUTE>;
+            layers = <6>;
+        };
     };
 
     behaviors {
@@ -58,6 +80,19 @@
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&caps_word>, <&kp CAPS>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        BT_SEL_CLR(0)
+        BT_SEL_CLR(1)
+        BT_SEL_CLR(2)
+        BT_SEL_CLR(3)
+
+        // Toggle USB/Bluetooth output, or force USB when shifted
+        u_out_tog: u_out_tog {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&out OUT_TOG>, <&out OUT_USB>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
     };
@@ -170,6 +205,26 @@
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
         //                                 │ BSPC     │ TAB      │   │          │          │
                                              &kp BSPC   &kp TAB        &trans     &trans
+        //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
+            >;
+        };
+
+        // Miryoku MEDIA (vi), without the RGB and external power keys
+        // (hold ESC combo on 30+31; MUTE is the combo on 32+33)
+        media_layer {
+            bindings = <
+        //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
+        //│          │          │          │          │          │   │          │          │          │          │          │
+            &trans     &trans     &trans     &trans     &trans         &trans     &trans     &trans     &trans     &trans
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│ GUI      │ ALT      │ CTRL     │ SHIFT    │          │   │ PREV     │ VOL DN   │ VOL UP   │ NEXT     │          │
+            &kp LGUI   &kp LALT   &kp LCTRL  &kp LSHFT  &trans         &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &trans
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│          │ ALT GR   │          │          │          │   │ BT 0     │ BT 1     │ BT 2     │ BT 3     │ USB/BT   │
+            &trans     &kp RALT   &trans     &trans     &trans       &u_bt_sel_0 &u_bt_sel_1 &u_bt_sel_2 &u_bt_sel_3 &u_out_tog
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
+        //                                 │          │          │   │ STOP     │ PLAY     │
+                                             &trans     &trans         &kp C_STOP &kp C_PP
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
