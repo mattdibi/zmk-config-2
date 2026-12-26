@@ -20,15 +20,25 @@
             bindings = <&kp ESC>;
             layers = <0>;
         };
+        combo_fun {
+            key-positions = <32 33>;
+            bindings = <&lt 5 DEL>;
+            layers = <0>;
+        };
         combo_del {
             key-positions = <32 33>;
             bindings = <&kp DEL>;
-            layers = <0 2>;
+            layers = <2>;
         };
         combo_dot {
             key-positions = <30 31>;
             bindings = <&kp DOT>;
             layers = <1>;
+        };
+        combo_app {
+            key-positions = <30 31>;
+            bindings = <&kp K_APP>;
+            layers = <5>;
         };
     };
 
@@ -141,6 +151,25 @@
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
         //                                 │  )       │  _       │   │          │          │
                                              &kp RPAR   &kp UNDER      &trans     &trans
+        //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
+            >;
+        };
+
+        // Miryoku FUN (hold DEL combo on 32+33; K_APP is the combo on 30+31)
+        fun_layer {
+            bindings = <
+        //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
+        //│ F12      │ F7       │ F8       │ F9       │ PRINT SCR│   │          │          │          │          │          │
+            &kp F12    &kp F7     &kp F8     &kp F9     &kp PSCRN      &trans     &trans     &trans     &trans     &trans
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│ F11      │ F4       │ F5       │ F6       │ SCROLL LK│   │          │ SHIFT    │ CTRL     │ ALT      │ GUI      │
+            &kp F11    &kp F4     &kp F5     &kp F6     &kp SLCK       &trans     &kp LSHFT  &kp LCTRL  &kp LALT   &kp LGUI
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│ F10      │ F1       │ F2       │ F3       │ PAUSE    │   │          │          │          │ ALT GR   │          │
+            &kp F10    &kp F1     &kp F2     &kp F3   &kp PAUSE_BREAK  &trans     &trans     &trans     &kp RALT   &trans
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
+        //                                 │ BSPC     │ TAB      │   │          │          │
+                                             &kp BSPC   &kp TAB        &trans     &trans
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
