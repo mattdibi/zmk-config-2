@@ -9,13 +9,6 @@
 #define HRML(k1,k2,k3,k4) &ht LGUI k1  &ht LALT k2  &ht LCTRL k3  &ht LSHFT k4
 #define HRMR(k1,k2,k3,k4) &ht RSHFT k1  &ht RCTRL k2  &ht RALT k3  &ht RGUI k4
 
-// Clipboard keys (macOS), same as MIRYOKU_CLIPBOARD_MAC
-#define U_RDO &kp LS(LG(Z))
-#define U_PST &kp LG(V)
-#define U_CPY &kp LG(C)
-#define U_CUT &kp LG(X)
-#define U_UND &kp LG(Z)
-
 &caps_word {
     continue-list = <SLASH QUESTION LSHFT>;
 };
@@ -109,7 +102,7 @@
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│          │          │          │          │          │   │ REDO     │ PASTE    │ COPY     │ CUT      │ UNDO     │
-            &trans     &trans     &trans     &trans     &trans         U_RDO      U_PST      U_CPY      U_CUT      U_UND
+            &trans     &trans     &trans     &trans     &trans         &kp K_REDO &kp K_PASTE &kp K_COPY &kp K_CUT  &kp K_UNDO
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│ GUI      │ ALT      │ CTRL     │ SHIFT    │          │   │ LEFT     │ DOWN     │ UP       │ RIGHT    │CAPS WORD │
             &kp LGUI   &kp LALT   &kp LCTRL  &kp LSHFT  &trans         &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &u_caps_word
