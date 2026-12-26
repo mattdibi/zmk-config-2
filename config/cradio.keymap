@@ -20,6 +20,10 @@
             key-positions = <32 33>;
             bindings = <&kp DEL>;
         };
+        combo_unlock {
+            key-positions = <14 15>;
+            bindings = <&studio_unlock>;
+        };
     };
 
     behaviors {
