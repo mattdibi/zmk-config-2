@@ -66,7 +66,7 @@
         //│  Z       │  X       │  C       │  V       │  B       │   │  N       │  M       │ , <      │ . >      │ / ?      │
             &kp Z      &kp X      &kp C      &kp V      &kp B          &kp N      &kp M      &kp COMMA  &kp DOT    &kp FSLH
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                            &lt 2 BSPC   &kp TAB     &kp RETURN  &lt 1 SPACE
+                                            &lt 2 BSPC   &lt 3 TAB   &kp RETURN  &lt 1 SPACE
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
@@ -104,6 +104,24 @@
             &trans     &kp RALT   &trans     &trans     &trans         &kp HOME   &kp PG_DN  &kp PG_UP  &kp END    &kp INS
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
                                              &trans     &trans         &kp RETURN &kp SPACE
+        //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
+            >;
+        };
+
+        // Miryoku MOUSE (vi), used as a symbol layer
+        mouse_layer {
+            bindings = <
+        //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
+        //│          │          │          │          │          │   │          │ RA(LBRC) │ RA(RBRC) │LA(GRAVE) │RA(MINUS) │
+            &trans     &trans     &trans     &trans     &trans         &trans     &kp RA(LBRC) &kp RA(RBRC) &kp LA(GRAVE) &kp RA(MINUS)
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│ GUI      │ ALT      │ CTRL     │ SHIFT    │          │   │          │ RA(LBKT) │ RA(RBKT) │ LA(5)    │ RA(EQL)  │
+            &kp LGUI   &kp LALT   &kp LCTRL  &kp LSHFT  &trans         &trans     &kp RA(LBKT) &kp RA(RBKT) &kp LA(N5) &kp RA(EQL)
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│          │ ALT GR   │          │          │          │   │          │  *       │  (       │  `       │          │
+            &trans     &kp RALT   &trans     &trans     &trans         &trans     &kp ASTRK  &kp LPAR   &kp GRAVE  &trans
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
+                                             &trans     &trans         &trans     &trans
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
