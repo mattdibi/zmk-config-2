@@ -10,6 +10,18 @@
 #define HRMR(k1,k2,k3,k4) &ht RSHFT k1  &ht RCTRL k2  &ht RALT k3  &ht RGUI k4
 
 / {
+    combos {
+        compatible = "zmk,combos";
+        combo_esc {
+            key-positions = <30 31>;
+            bindings = <&kp ESC>;
+        };
+        combo_del {
+            key-positions = <32 33>;
+            bindings = <&kp DEL>;
+        };
+    };
+
     behaviors {
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
