@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferris Sweep keymap</title>
+<meta name="claude:search" content="A colour-coded diagram of a 34-key split keyboard layout (Ferris Sweep running ZMK) with seven layers: base QWERTY with home-row mods, numbers, navigation, brackets and mouse, symbols, function keys and media. Each key shows the character an Italian-layout computer types, its shifted character and its hold action, and a toggle swaps in the raw ZMK keycodes. Keycaps are drawn on an aluminium ground, tinted by layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mute:light-dark(#686b72,#9a9ca3);
+  --key:light-dark(#fff,#25272c);--edge:light-dark(#b9bcc2,#44474e);--mod:light-dark(#2a2c31,#4a4d55);
+  --band:light-dark(#f7f7f8,#1b1c20);--dark:light-dark(#111214,#0b0c0e);--acc:#ff4f00;
+  --l1:#2563eb;--l2:#0e7490;--l3:#c81e64;--l4:#7c3aed;--l5:#b45309;--l6:#d9480f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.15;margin:0;font-weight:600}
+p{margin:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.lede{max-width:62ch;color:var(--mute);margin-top:10px}
+.lede b{color:var(--ink);font-weight:500}
+.seg{display:inline-flex;background:var(--key);border-radius:10px;padding:3px;box-shadow:0 0 0 1px var(--edge)}
+.seg button{font:500 15px Geist,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav.scroll{display:flex;gap:8px;margin:24px 0 8px;padding-bottom:4px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--c);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.chip small{font-weight:400;opacity:.85;font-size:13px}
+.kbs{margin-top:16px}
+.kb{position:relative;container-type:inline-size;min-width:600px;aspect-ratio:11.6/5.5}
+.hero .kb{max-width:1060px;margin:0 auto}
+.kb>*{--u:calc(100cqw/11.6);position:absolute}
+.key{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:var(--u);height:var(--u);transform:rotate(var(--r));
+  border-radius:calc(var(--u)*.14);background:var(--key);display:grid;place-items:center;overflow:hidden;
+  box-shadow:inset 0 calc(var(--u)*-.07) 0 rgb(0 0 0/.14),0 1px 2px rgb(0 0 0/.12)}
+.t{font-size:calc(var(--u)*.4);font-weight:500;line-height:1.05;text-align:center;padding:0 4px}
+.w .t{font-size:max(11px,calc(var(--u)*.2))}
+.hh .t{margin-bottom:calc(var(--u)*.24)}
+.s{position:absolute;top:calc(var(--u)*.05);left:calc(var(--u)*.1);font-size:max(11px,calc(var(--u)*.19));color:var(--mute);line-height:1.2}
+.os .s{color:var(--c);font-weight:600;font-size:max(10px,calc(var(--u)*.15))}
+.h{position:absolute;inset:auto 0 0;height:calc(var(--u)*.28);background:var(--hc);color:#fff;display:grid;place-items:center;
+  font-size:max(10px,calc(var(--u)*.16));font-weight:600;line-height:1;white-space:nowrap}
+.tint{background:color-mix(in oklab,var(--c) 17%,var(--key));box-shadow:inset 0 calc(var(--u)*-.07) 0 color-mix(in oklab,var(--c) 60%,transparent),0 1px 2px rgb(0 0 0/.12)}
+.mod{background:var(--mod);color:#fff}
+.held{background:var(--c);color:#fff}
+.held .h{background:rgb(0 0 0/.22)}
+.tr{background:none;box-shadow:none;outline:1px dashed var(--edge);outline-offset:-1px;color:var(--mute)}
+.code .t{font:500 max(10px,calc(var(--u)*.15))/1.15 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.code .h{font:500 max(9px,calc(var(--u)*.13)) 'Geist Mono',ui-monospace,monospace}
+.combo{top:calc(4.95*var(--u));left:calc(var(--x)*var(--u));width:calc(2.5*var(--u));height:calc(.5*var(--u));border-radius:999px;
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px 0 12px;font-size:max(11px,calc(var(--u)*.19));font-weight:600;
+  background:color-mix(in oklab,var(--c) 17%,var(--key));box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 45%,transparent);white-space:nowrap}
+.combo i{font-style:normal;background:var(--hc);color:#fff;border-radius:999px;padding:1px 10px;font-size:max(10px,calc(var(--u)*.16))}
+.zmk .combo{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500}
+.grid{display:grid;gap:clamp(28px,4vw,48px) 40px}
+@media(min-width:1340px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.layer{scroll-margin-top:24px}
+.layer header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.layer header span{color:var(--mute)}
+.layer p{margin-top:8px;max-width:66ch}
+.lay{background:var(--band)}
+.notes{background:var(--dark);color:#ececed}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:24px;margin:20px 0 32px}
+.figs b{display:block;font-size:clamp(36px,5vw,52px);line-height:1;font-weight:600;letter-spacing:-.02em}
+.figs b small{font-size:.4em;font-weight:500;color:var(--acc);margin-left:4px}
+.figs span{color:#a3a6ad}
+.notes ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px 40px}
+.notes li{border-top:1px solid #33363c;padding-top:12px;color:#c9cbd0}
+.notes li b{color:#fff;font-weight:600}
+.notes h2{color:#fff}
+kbd{font:500 .9em 'Geist Mono',ui-monospace,monospace;background:#2a2c31;color:#fff;border-radius:4px;padding:0 5px}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Ferris Sweep keymap</h1>
+        <p class="lede">Every legend is <b>what an Italian-layout computer types</b>, not the ZMK keycode. The small top-left character is the shifted one, the band at the foot is the hold action, and pills under the thumbs are two-key combos.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Legend">
+        <button id="m-out" aria-pressed="true">Italian output</button>
+        <button id="m-zmk" aria-pressed="false">ZMK keycode</button>
+      </div>
+    </div>
+    <nav class="scroll" id="nav"></nav>
+    <div class="scroll kbs"><div class="kb" id="kb-base"></div></div>
+  </div>
+</header>
+<main class="band lay">
+  <div class="wrap grid" id="layers"></div>
+</main>
+<footer class="band notes">
+  <div class="wrap">
+    <h2>Home-row mod timing</h2>
+    <div class="figs">
+      <div><b>280<small>ms</small></b><span>tapping term</span></div>
+      <div><b>175<small>ms</small></b><span>quick tap: tap, then hold, repeats the letter</span></div>
+      <div><b>150<small>ms</small></b><span>prior idle: mid-word, a home key is always a letter</span></div>
+    </div>
+    <ul>
+      <li><b>Opposite hand only.</b> A home-row key turns into its mod only when the next key is on the other half or a thumb, decided on release, so same-hand rolls stay letters.</li>
+      <li><b>Right Alt is AltGr.</b> Holding X, L or . gives AltGr, so the Italian chords work from the base layer: <kbd>AltGr</kbd>+<kbd>è</kbd> is [, +<kbd>ò</kbd> is @, +<kbd>à</kbd> is #.</li>
+      <li><b>Num and Sym are twins.</b> Every Sym key is Shift plus the same key on Num: è/é, 7//, +/*, ò/ç, &lt;/&gt;, ù/§, 0/=, '/?.</li>
+      <li><b>Two backticks, two tildes.</b> On the Mouse layer the ⌥ chords (⌥\ and ⌥5) are the macOS way, the AltGr chords (AltGr ' and AltGr ì) the Linux way. Windows' Italian layout has neither.</li>
+      <li><b>Caps word runs through - and _.</b> Its continue list names / and ?, which Italian puts on - and _.</li>
+      <li><b>Clipboard row.</b> Redo, Paste, Copy, Cut and Undo send the dedicated HID keys: Linux acts on them, macOS and Windows usually ignore them.</li>
+    </ul>
+  </div>
+</footer>
+<script>
+{
+const C=['var(--ink)','var(--l1)','var(--l2)','var(--l3)','var(--l4)','var(--l5)','var(--l6)'];
+const k=(t,code,o)=>({t,k:code,...o});
+const M=(t,code)=>({t,k:code,cls:'mod'});
+const hm=(t,h,hk,s,code)=>({t,k:code||t,h,hk,s});
+const LM={10:M('GUI','LGUI'),11:M('Alt','LALT'),12:M('Ctrl','LCTRL'),13:M('Shift','LSHFT'),21:M('AltGr','RALT')};
+const RM={16:M('Shift','LSHFT'),17:M('Ctrl','LCTRL'),18:M('Alt','LALT'),19:M('GUI','LGUI'),28:M('AltGr','RALT')};
+const letters=i=>Object.fromEntries('QWERTYUIOP'.split('').map((c,j)=>[j,k(c,c)]));
+
+const L=[
+ {id:'base',n:'Base',keys:{...letters(),
+   10:hm('A','GUI','LGUI'),11:hm('S','Alt','LALT'),12:hm('D','Ctrl','LCTRL'),13:hm('F','Shift','LSHFT'),14:k('G','G'),
+   15:k('H','H'),16:hm('J','Shift','RSHFT'),17:hm('K','Ctrl','RCTRL'),18:hm('L','AltGr','RALT'),19:hm('à','GUI','RGUI','°','SQT'),
+   20:k('Z','Z'),21:hm('X','AltGr','RALT'),22:k('C','C'),23:k('V','V'),24:k('B','B'),25:k('N','N'),26:k('M','M'),
+   27:k(',','COMMA',{s:';'}),28:hm('.','AltGr','RALT',':','DOT'),29:k('-','FSLH',{s:'_'}),
+   30:k('Bksp','BSPC',{h:'Nav',hk:'&lt 2',hl:2}),31:k('Tab','TAB',{h:'Mouse',hk:'&lt 3',hl:3}),
+   32:k('Enter','RETURN',{h:'Sym',hk:'&lt 4',hl:4}),33:k('Space','SPACE',{h:'Num',hk:'&lt 1',hl:1})},
+  combos:[{p:0,t:'Esc',k:'ESC',h:'Media',hk:'&lt 6',hl:6},{p:1,t:'Del',k:'DEL',h:'Fun',hk:'&lt 5',hl:5}]},
+ {id:'num',n:'Num',how:'hold Space',held:[33],
+  note:'Digits in a numpad block, with the Italian keys that sit around them: è, +, ò, ì, <, ù and \'. Combo for the dot.',
+  keys:{...RM,0:k('è','LBKT',{s:'é'}),1:k('7','N7'),2:k('8','N8'),3:k('9','N9'),4:k('+','RBKT',{s:'*'}),
+   10:k('ò','SEMI',{s:'ç'}),11:k('4','N4'),12:k('5','N5'),13:k('6','N6'),14:k('ì','EQL',{s:'^'}),
+   20:k('<','NON_US_BSLH',{s:'>'}),21:k('1','N1'),22:k('2','N2'),23:k('3','N3'),24:k('ù','BSLH',{s:'§'}),
+   30:k('0','N0'),31:k('\'','MINUS',{s:'?'})},
+  combos:[{p:0,t:'.',k:'DOT'}]},
+ {id:'nav',n:'Nav',how:'hold Backspace',held:[30],
+  note:'Vim-style arrows on the right home row, Home/Page/End below them and the clipboard row above.',
+  keys:{...LM,5:k('Redo','K_REDO'),6:k('Paste','K_PASTE'),7:k('Copy','K_COPY'),8:k('Cut','K_CUT'),9:k('Undo','K_UNDO'),
+   15:k('←','LEFT'),16:k('↓','DOWN'),17:k('↑','UP'),18:k('→','RIGHT'),19:k('Caps word','&u_caps_word',{s:'Lock'}),
+   25:k('Home','HOME'),26:k('Pg dn','PG_DN'),27:k('Pg up','PG_UP'),28:k('End','END'),29:k('Ins','INS'),
+   32:k('Enter','RETURN'),33:k('Space','SPACE')},
+  combos:[{p:1,t:'Del',k:'DEL'}]},
+ {id:'mouse',n:'Mouse',how:'hold Tab',held:[31],
+  note:'All three bracket pairs stacked under the right fingers, plus the backtick and tilde Italian has no key for. Mouse clicks under the left index.',
+  keys:{...LM,6:k('{','RA(LBRC)'),7:k('}','RA(RBRC)'),8:k('`','LA(GRAVE)',{os:'mac'}),9:k('`','RA(MINUS)',{os:'Linux'}),
+   16:k('[','RA(LBKT)'),17:k(']','RA(RBKT)'),18:k('~','LA(N5)',{os:'mac'}),19:k('~','RA(EQL)',{os:'Linux'}),
+   23:k('Left click','&mkp LCLK'),24:k('Right click','&mkp RCLK'),26:k('(','ASTRK'),27:k(')','LPAR'),28:k('\\','GRAVE',{s:'|'})}},
+ {id:'sym',n:'Sym',how:'hold Enter',held:[32],
+  note:'The shifted twin of Num: each key types Shift plus the key in the same spot on Num.',
+  keys:{...RM,0:k('é','LBRC'),1:k('/','AMPS'),2:k('(','ASTRK'),3:k(')','LPAR'),4:k('*','RBRC'),
+   10:k('ç','COLON'),11:k('$','DLLR'),12:k('%','PRCT'),13:k('&','CRRT'),14:k('^','PLUS'),
+   20:k('>','LS(NON_US_BSLH)'),21:k('!','EXCL'),22:k('"','AT'),23:k('£','HASH'),24:k('§','PIPE'),
+   30:k('=','RPAR'),31:k('?','UNDER')}},
+ {id:'fun',n:'Fun',how:'hold Enter + Space',held:[32,33],
+  note:'Function keys in the same numpad shape as Num, with the system keys in the inner column.',
+  keys:{...RM,0:k('F12','F12'),1:k('F7','F7'),2:k('F8','F8'),3:k('F9','F9'),4:k('Print scr','PSCRN'),
+   10:k('F11','F11'),11:k('F4','F4'),12:k('F5','F5'),13:k('F6','F6'),14:k('Scroll lock','SLCK'),
+   20:k('F10','F10'),21:k('F1','F1'),22:k('F2','F2'),23:k('F3','F3'),24:k('Pause','PAUSE_BREAK'),
+   30:k('Bksp','BSPC'),31:k('Tab','TAB')},
+  combos:[{p:0,t:'Menu',k:'K_APP'}]},
+ {id:'media',n:'Media',how:'hold Backspace + Tab',held:[30,31],
+  note:'Track and volume on the arrow keys, Bluetooth profiles and output below. Shift + a profile clears its pairing.',
+  keys:{...LM,15:k('Prev','C_PREV'),16:k('Vol −','C_VOL_DN'),17:k('Vol +','C_VOL_UP'),18:k('Next','C_NEXT'),
+   25:k('BT 0','&u_bt_sel_0',{s:'Clr'}),26:k('BT 1','&u_bt_sel_1',{s:'Clr'}),27:k('BT 2','&u_bt_sel_2',{s:'Clr'}),28:k('BT 3','&u_bt_sel_3',{s:'Clr'}),
+   29:k('USB/BT','&u_out_tog',{s:'USB'}),32:k('Stop','C_STOP'),33:k('Play','C_PP')},
+  combos:[{p:1,t:'Mute',k:'C_MUTE'}]}
+];
+
+const X=[0,1.05,2.1,3.15,4.2,6.4,7.45,8.5,9.55,10.6],Y=[.55,.15,0,.12,.25,.25,.12,0,.15,.55];
+const P=Array.from({length:30},(_,i)=>({x:X[i%10],y:Y[i%10]+Math.floor(i/10)*1.05,r:0}))
+  .concat([{x:3.4,y:3.5,r:8},{x:4.55,y:3.72,r:18},{x:6.05,y:3.72,r:-18},{x:7.2,y:3.5,r:-8}]);
+const CX=[3.225,5.875];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let zmk=false;
+try{zmk=localStorage.getItem('sweep-legend')==='zmk'}catch(e){}
+
+function key(li,i){
+  const ly=L[li],d=ly.keys[i],b=L[0].keys[i],g=P[i];
+  let cls='key',t,s='',h='',hc='',tip;
+  if(ly.held?.includes(i)){cls+=' held w';t=zmk?b.k:b.t;h='held';tip=`${b.t}: held to reach ${ly.n}`}
+  else if(!d){cls+=' tr w';t=zmk?'&trans':b.t;tip=`Transparent: ${b.t} from Base`}
+  else{
+    t=zmk?d.k:d.t;
+    if(!zmk)s=d.os||d.s||'';
+    if(d.os)cls+=' os';
+    if(d.h){h=zmk?d.hk:d.h;hc=d.hl?C[d.hl]:'var(--mod)'}
+    if(d.cls)cls+=' '+d.cls;else if(li)cls+=' tint';
+    if(zmk||[...t].length>2)cls+=' w';
+    tip=`${d.t}${d.s?` (shift: ${d.s})`:''}${d.os?` on ${d.os==='mac'?'macOS':'Linux'}`:''}${d.h?`, hold: ${d.h}`:''} | ZMK: ${d.k}${d.hk?` / ${d.hk}`:''}`;
+  }
+  if(zmk)cls+=' code';
+  if(h)cls+=' hh';
+  return `<div class="${cls}" title="${esc(tip)}" style="--x:${g.x};--y:${g.y};--r:${g.r}deg${hc?`;--hc:${hc}`:''}">`+
+    (s?`<span class="s">${esc(s)}</span>`:'')+`<span class="t">${esc(t)}</span>`+(h?`<span class="h">${esc(h)}</span>`:'')+`</div>`;
+}
+function combo(c){
+  const hc=c.hl?C[c.hl]:'';
+  return `<div class="combo" title="${esc(`Combo, both ${c.p?'right':'left'} thumbs: ${c.t} (${c.k})${c.h?`, hold: ${c.h}`:''}`)}" style="--x:${CX[c.p]}${hc?`;--hc:${hc}`:''}">`+
+    `<span>${esc(zmk?c.k:c.t)}</span>`+(c.h?`<i>${esc(zmk?c.hk:'hold '+c.h)}</i>`:'')+`</div>`;
+}
+const board=li=>Array.from({length:34},(_,i)=>key(li,i)).join('')+(L[li].combos||[]).map(combo).join('');
+
+function render(){
+  document.documentElement.classList.toggle('zmk',zmk);
+  $('m-out').setAttribute('aria-pressed',!zmk);$('m-zmk').setAttribute('aria-pressed',zmk);
+  const base=$('kb-base');base.style.setProperty('--c',C[0]);base.innerHTML=board(0);
+  L.slice(1).forEach((ly,j)=>{const el=$('kb-'+ly.id);el.innerHTML=board(j+1)});
+}
+const $=id=>document.getElementById(id);
+$('nav').innerHTML=L.slice(1).map((ly,j)=>`<a class="chip" href="#${ly.id}" style="--c:${C[j+1]}">${esc(ly.n)} <small>${esc(ly.how)}</small></a>`).join('');
+$('layers').innerHTML=L.slice(1).map((ly,j)=>`<section class="layer" id="${ly.id}" style="--c:${C[j+1]}">
+  <header><h2 class="chip" style="font-size:17px">${esc(ly.n)}</h2><span>${esc(ly.how)}</span></header>
+  <p>${esc(ly.note)}</p>
+  <div class="scroll kbs"><div class="kb" id="kb-${ly.id}"></div></div></section>`).join('');
+$('m-out').addEventListener('click',()=>{zmk=false;save();render()});
+$('m-zmk').addEventListener('click',()=>{zmk=true;save();render()});
+function save(){try{localStorage.setItem('sweep-legend',zmk?'zmk':'out')}catch(e){}}
+render();
+}
+</script>
+</body>
+</html>
