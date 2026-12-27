@@ -58,8 +58,7 @@ and the pills under the thumbs are two-key combos.
 
 </details>
 
-The interactive version, with a toggle that shows the ZMK keycodes, is [docs/index.html](docs/index.html):
-open it in a browser. After changing it, regenerate these images with `docs/render-images.sh`.
+The interactive version, with a toggle that shows the ZMK keycodes, is hosted in [https://mattdibi.github.io/zmk-config-miryoku/](https://mattdibi.github.io/zmk-config-miryoku/). Alternatively can be found in [docs/index.html](docs/index.html): open it in a browser. After changing it, regenerate these images with `docs/render-images.sh`.
 
 ## Credits
 
