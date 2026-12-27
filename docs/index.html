@@ -35,6 +35,9 @@ nav.scroll{display:flex;gap:8px;margin:24px 0 8px;padding-bottom:4px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--c);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .chip small{font-weight:400;opacity:.85;font-size:13px}
 .kbs{margin-top:16px}
+#kb-base [data-p],#kb-base [data-hl]{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.peek{margin-top:12px;text-align:center;color:var(--mute);min-height:36px;display:flex;align-items:center;justify-content:center;gap:10px}
+.peek .chip{min-height:30px;font-size:14px}
 .kb{position:relative;container-type:inline-size;min-width:600px;aspect-ratio:11.6/5.5}
 .hero .kb{max-width:1060px;margin:0 auto}
 .kb>*{--u:calc(100cqw/11.6);position:absolute}
@@ -85,7 +88,7 @@ kbd{font:500 .9em 'Geist Mono',ui-monospace,monospace;background:#2a2c31;color:#
     <div class="top">
       <div>
         <h1>Ferris Sweep keymap</h1>
-        <p class="lede">Every legend is <b>what an Italian-layout computer types</b>, not the ZMK keycode. The small top-left character is the shifted one, the band at the foot is the hold action, and pills under the thumbs are two-key combos.</p>
+        <p class="lede">Every legend is <b>what an Italian-layout computer types</b>, not the ZMK keycode. The small top-left character is the shifted one, the band at the foot is the hold action, and pills under the thumbs are two-key combos. <b>Press and hold a thumb key or a combo pill</b> on the board below to see that layer in place.</p>
       </div>
       <div class="seg" role="group" aria-label="Legend">
         <button id="m-out" aria-pressed="true">Italian output</button>
@@ -94,6 +97,7 @@ kbd{font:500 .9em 'Geist Mono',ui-monospace,monospace;background:#2a2c31;color:#
     </div>
     <nav class="scroll" id="nav"></nav>
     <div class="scroll kbs"><div class="kb" id="kb-base"></div></div>
+    <p class="peek" id="peek" aria-live="polite"></p>
   </div>
 </header>
 <main class="band lay">
@@ -187,6 +191,7 @@ try{zmk=localStorage.getItem('sweep-legend')==='zmk'}catch(e){}
 function key(li,i){
   const ly=L[li],d=ly.keys[i],b=L[0].keys[i],g=P[i];
   let cls='key',t,s='',h='',hc='',tip;
+  const pk=(!li||ly.held?.includes(i)||!d)&&b.hl?` data-p="${i}"`:'';
   if(ly.held?.includes(i)){cls+=' held w';t=zmk?b.k:b.t;h='held';tip=`${b.t}: held to reach ${ly.n}`}
   else if(!d){cls+=' tr w';t=zmk?'&trans':b.t;tip=`Transparent: ${b.t} from Base`}
   else{
@@ -200,12 +205,12 @@ function key(li,i){
   }
   if(zmk)cls+=' code';
   if(h)cls+=' hh';
-  return `<div class="${cls}" title="${esc(tip)}" style="--x:${g.x};--y:${g.y};--r:${g.r}deg${hc?`;--hc:${hc}`:''}">`+
+  return `<div class="${cls}"${pk} title="${esc(tip)}" style="--x:${g.x};--y:${g.y};--r:${g.r}deg${hc?`;--hc:${hc}`:''}">`+
     (s?`<span class="s">${esc(s)}</span>`:'')+`<span class="t">${esc(t)}</span>`+(h?`<span class="h">${esc(h)}</span>`:'')+`</div>`;
 }
 function combo(c){
   const hc=c.hl?C[c.hl]:'';
-  return `<div class="combo" title="${esc(`Combo, both ${c.p?'right':'left'} thumbs: ${c.t} (${c.k})${c.h?`, hold: ${c.h}`:''}`)}" style="--x:${CX[c.p]}${hc?`;--hc:${hc}`:''}">`+
+  return `<div class="combo"${c.hl?` data-hl="${c.hl}"`:''} title="${esc(`Combo, both ${c.p?'right':'left'} thumbs: ${c.t} (${c.k})${c.h?`, hold: ${c.h}`:''}`)}" style="--x:${CX[c.p]}${hc?`;--hc:${hc}`:''}">`+
     `<span>${esc(zmk?c.k:c.t)}</span>`+(c.h?`<i>${esc(zmk?c.hk:'hold '+c.h)}</i>`:'')+`</div>`;
 }
 const board=li=>Array.from({length:34},(_,i)=>key(li,i)).join('')+(L[li].combos||[]).map(combo).join('');
@@ -213,10 +218,36 @@ const board=li=>Array.from({length:34},(_,i)=>key(li,i)).join('')+(L[li].combos|
 function render(){
   document.documentElement.classList.toggle('zmk',zmk);
   $('m-out').setAttribute('aria-pressed',!zmk);$('m-zmk').setAttribute('aria-pressed',zmk);
-  const base=$('kb-base');base.style.setProperty('--c',C[0]);base.innerHTML=board(0);
+  renderBase();
   L.slice(1).forEach((ly,j)=>{const el=$('kb-'+ly.id);el.innerHTML=board(j+1)});
 }
 const $=id=>document.getElementById(id);
+// Live preview: holding a layer key (or combo) on the top board swaps it to that layer.
+const held=new Map();let shown=0;
+function renderBase(){
+  const base=$('kb-base'),ly=L[shown];
+  base.style.setProperty('--c',C[shown]);base.innerHTML=board(shown);
+  $('peek').innerHTML=shown?`<span class="chip" style="--c:${C[shown]}">${esc(ly.n)}</span> ${esc(ly.how)}, release to go back to Base`
+    :'Hold a thumb key or a combo pill to preview its layer. On a touch screen, hold two thumbs for a combo.';
+}
+function layerNow(){
+  const v=[...held.values()],ps=new Set(v.filter(x=>x.p!=null).map(x=>x.p));
+  const c=v.filter(x=>x.hl).pop();if(c)return c.hl;
+  if(ps.has(30)&&ps.has(31))return 6;
+  if(ps.has(32)&&ps.has(33))return 5;
+  const last=v.filter(x=>x.p!=null).pop();
+  return last?L[0].keys[last.p].hl:0;
+}
+function peek(){const li=layerNow();if(li!==shown){shown=li;renderBase()}}
+$('kb-base').addEventListener('pointerdown',e=>{
+  const t=e.target.closest('[data-p],[data-hl]');if(!t||e.button>0)return;
+  e.preventDefault();
+  held.set(e.pointerId,t.dataset.p!=null?{p:+t.dataset.p}:{hl:+t.dataset.hl});peek();
+});
+const up=e=>{if(held.delete(e.pointerId))peek()};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+addEventListener('blur',()=>{held.clear();peek()});
+$('kb-base').addEventListener('contextmenu',e=>{if(e.target.closest('[data-p],[data-hl]'))e.preventDefault()});
 $('nav').innerHTML=L.slice(1).map((ly,j)=>`<a class="chip" href="#${ly.id}" style="--c:${C[j+1]}">${esc(ly.n)} <small>${esc(ly.how)}</small></a>`).join('');
 $('layers').innerHTML=L.slice(1).map((ly,j)=>`<section class="layer" id="${ly.id}" style="--c:${C[j+1]}">
   <header><h2 class="chip" style="font-size:17px">${esc(ly.n)}</h2><span>${esc(ly.how)}</span></header>
