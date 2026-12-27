@@ -5,6 +5,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
 
 // Home row mods macro
 #define HRML(k1,k2,k3,k4) &hml LGUI k1  &hml LALT k2  &hml LCTRL k3  &hml LSHFT k4
@@ -186,7 +187,7 @@
             &kp LGUI   &kp LALT   &kp LCTRL  &kp LSHFT  &trans         &trans     &kp RA(LBKT) &kp RA(RBKT) &kp LA(N5) &kp RA(EQL)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│          │ ALT GR   │          │          │          │   │          │  *       │  (       │  `       │          │
-            &trans     &kp RALT   &trans     &trans     &trans         &trans     &kp ASTRK  &kp LPAR   &kp GRAVE  &trans
+            &trans     &kp RALT   &trans     &mkp LCLK  &mkp RCLK      &trans     &kp ASTRK  &kp LPAR   &kp GRAVE  &trans
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
                                              &trans     &trans         &trans     &trans
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
