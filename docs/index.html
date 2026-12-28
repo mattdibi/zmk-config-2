@@ -55,7 +55,7 @@ nav.scroll{display:flex;gap:8px;margin:24px 0 8px;padding-bottom:4px}
 .mod{background:var(--mod);color:#fff}
 .held{background:var(--c);color:#fff}
 .held .h{background:rgb(0 0 0/.22)}
-.tr{background:none;box-shadow:none;outline:1px dashed var(--edge);outline-offset:-1px;color:var(--mute)}
+.na{background:none;box-shadow:none;outline:1px dashed var(--edge);outline-offset:-1px;color:var(--mute)}
 .code .t{font:500 max(10px,calc(var(--u)*.15))/1.15 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
 .code .h{font:500 max(9px,calc(var(--u)*.13)) 'Geist Mono',ui-monospace,monospace}
 .combo{top:calc(4.95*var(--u));left:calc(var(--x)*var(--u));width:calc(2.5*var(--u));height:calc(.5*var(--u));border-radius:999px;
@@ -88,7 +88,7 @@ kbd{font:500 .9em 'Geist Mono',ui-monospace,monospace;background:#2a2c31;color:#
     <div class="top">
       <div>
         <h1>Ferris Sweep keymap</h1>
-        <p class="lede">Every legend is <b>what an Italian-layout computer types</b>, not the ZMK keycode. The small top-left character is the shifted one, the band at the foot is the hold action, and pills under the thumbs are two-key combos. <b>Press and hold a thumb key or a combo pill</b> on the board below to see that layer in place.</p>
+        <p class="lede">Every legend is <b>what an Italian-layout computer types</b>, not the ZMK keycode. The small top-left character is the shifted one, the band at the foot is the hold action, pills under the thumbs are two-key combos, and dashed blanks do nothing on that layer. <b>Press and hold a thumb key or a combo pill</b> on the board below to see that layer in place.</p>
       </div>
       <div class="seg" role="group" aria-label="Legend">
         <button id="m-out" aria-pressed="true">Italian output</button>
@@ -193,7 +193,7 @@ function key(li,i){
   let cls='key',t,s='',h='',hc='',tip;
   const pk=(!li||ly.held?.includes(i)||!d)&&b.hl?` data-p="${i}"`:'';
   if(ly.held?.includes(i)){cls+=' held w';t=zmk?b.k:b.t;h='held';tip=`${b.t}: held to reach ${ly.n}`}
-  else if(!d){cls+=' tr w';t=zmk?'&trans':b.t;tip=`Transparent: ${b.t} from Base`}
+  else if(!d){cls+=' na w';t=zmk?'&none':'';tip='Does nothing on this layer | ZMK: &none'}
   else{
     t=zmk?d.k:d.t;
     if(!zmk)s=d.os||d.s||'';

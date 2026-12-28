@@ -4,7 +4,7 @@
 
 Legends show what the computer types with the **Italian** OS layout, not the ZMK keycode names:
 the small top-left character is the shifted one, the band at the foot of a key is its hold action,
-and the pills under the thumbs are two-key combos.
+the pills under the thumbs are two-key combos, and dashed blanks do nothing on that layer.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/base-dark.png">
