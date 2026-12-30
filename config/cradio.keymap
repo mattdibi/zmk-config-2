@@ -103,6 +103,7 @@
     keymap {
         compatible = "zmk,keymap";
         default_layer {
+            display-name = "Base (0)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│  Q       │  W       │  E       │  R       │  T       │   │  Y       │  U       │  I       │  O       │  P       │
@@ -121,6 +122,7 @@
 
         // Miryoku NUM (DOT is the combo on positions 30+31)
         right_layer {
+            display-name = "Num (1)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│  è é     │  7       │  8       │  9       │  + *     │   │          │          │          │          │          │
@@ -140,6 +142,7 @@
 
         // Miryoku NAV (vi)
         left_layer {
+            display-name = "Nav (2)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│          │          │          │          │          │   │ REDO     │ PASTE    │ COPY     │ CUT      │ UNDO     │
@@ -158,6 +161,7 @@
 
         // Miryoku MOUSE (vi), used as a symbol layer
         mouse_layer {
+            display-name = "Mouse (3)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│          │          │          │          │          │   │          │  {       │  }       │  ` mac   │  ` Linux │
@@ -176,6 +180,7 @@
 
         // Miryoku SYM: the shifted twin of NUM (each key is Shift + the same key on NUM)
         sym_layer {
+            display-name = "Sym (4)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│  é       │  /       │  (       │  )       │  *       │   │          │          │          │          │          │
@@ -195,6 +200,7 @@
 
         // Miryoku FUN (hold DEL combo on 32+33; K_APP is the combo on 30+31)
         fun_layer {
+            display-name = "Fun (5)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│ F12      │ F7       │ F8       │ F9       │ PRINT SCR│   │          │          │          │          │          │
@@ -215,6 +221,7 @@
         // Miryoku MEDIA (vi), without the RGB and external power keys
         // (hold ESC combo on 30+31; MUTE is the combo on 32+33)
         media_layer {
+            display-name = "Media (6)";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│          │          │          │          │          │   │          │          │          │          │          │
